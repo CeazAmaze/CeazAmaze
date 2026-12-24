@@ -51,14 +51,16 @@ h2{font:400 clamp(26px,4.4vw,46px)/1.25 Michroma,sans-serif;text-wrap:balance;ma
 #bar .wrap{display:flex;align-items:center;gap:8px 22px;padding:10px 0;flex-wrap:wrap}
 #bar iframe{flex:1 1 300px;height:60px;border:0;min-width:0}
 @media(max-width:720px){.mixes{grid-template-columns:1fr}.mark{height:auto;margin:0 0 30px}.about,.book{padding:70px 0}#bar iframe{flex-basis:100%}}
+@media(max-width:480px){header .wrap{gap:14px}header a,header button{font-size:14px;white-space:nowrap}#sw span{display:none}}
+@media(max-width:374px){header .wrap{gap:11px}header a,header button{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <canvas id="lights" aria-hidden="true"></canvas>
 <header><div class="wrap">
-<button id="sw" type="button">Stop the lights</button>
-<a href="#mixes">Mixes</a><a href="#about">About</a><a href="#book">Book</a>
+<button id="sw" type="button">Stop<span> the</span> lights</button>
+<a href="#mixes">Mixes</a><a href="#about">About</a><a href="#book">Book</a><a href="https://www.youtube.com/@ceazamaze">YouTube</a>
 </div></header>
 <main>
 <section class="hero">
@@ -137,7 +139,7 @@ function draw(){
  logo.style.setProperty('--lx',lx+'%');
 }
 function loop(n){if(!on)return;var dt=Math.min(.05,(n-last)/1000||0);last=n;t+=dt;up=Math.min(1,up+dt/4);draw();requestAnimationFrame(loop)}
-function label(){sw.textContent=on?'Stop the lights':'Spin the lights'}
+function label(){sw.innerHTML=(on?'Stop':'Spin')+'<span> the</span> lights'}
 sw.onclick=function(){on=!on;label();if(on){last=performance.now();requestAnimationFrame(loop)}};
 addEventListener('scroll',function(){if(!on)draw()},{passive:true});
 label();draw();if(on)requestAnimationFrame(loop);
