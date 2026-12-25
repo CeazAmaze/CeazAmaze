@@ -1,7 +1,7 @@
 (function(){
 var c=document.getElementById('lights'),g=c.getContext('2d'),W=320,H=180;c.width=W;c.height=H;
 var logo=document.querySelector('.logo'),sw=document.getElementById('sw');
-var col=[[254,20,89],[40,70,255],[250,30,99],[150,36,240],[254,20,89],[40,70,255],[250,30,99],[150,36,240]];
+var col=[[255,28,20],[40,70,255],[255,112,10],[150,36,240],[255,28,20],[40,70,255],[255,112,10],[150,36,240]];
 var frame=0,SPIN=.15; // higher = faster
 var t=0,last=0,on=!matchMedia('(prefers-reduced-motion: reduce)').matches,up=1;
 function draw(){
